@@ -1,6 +1,8 @@
 # YugiLight - a private social network for every event
 
-**YugiLight** gives each wedding or celebration its own short-lived private social network: guests upload photos and videos, browse a shared feed, find photos of themselves, sign the guestbook, find their seat and send a cash gift. Hosts get an admin dashboard for the guest list, WhatsApp invitations and RSVPs, design and moderation. After the event, all media is archived to Google Drive and the live site winds down.
+**YugiLight** gives every event, from weddings and britot to family celebrations, its own short-lived private social network, with a design of its own: guests upload photos and videos, browse a shared feed, find photos of themselves, sign the guestbook, find their seat and send a cash gift. Hosts get an admin dashboard for the guest list, WhatsApp invitations and RSVPs, design and moderation. After the event, all media is archived to Google Drive and the live site winds down.
+
+**Website:** [yugilight.events](https://yugilight.events)
 
 > The source code is private. This page describes the system, the engineering decisions behind it and its results.
 
@@ -19,9 +21,14 @@
 
 ## Status
 
-- **Pilot event run in production** - a real wedding in August 2026, from WhatsApp invitations through the live guest feed to the post-event archive
+- **Pilot event run in production** - from WhatsApp invitations through the live guest feed to the post-event archive
 - **Archive verified:** every original media file copied to Drive and checked by MD5 before the cloud copy was purged
-- **Next:** a celebration layer above events, so one couple can run a series of events - engagement, henna, wedding - with overlapping guest lists
+- **Next:** a celebration layer above events, so one host can run a series of related events with overlapping guest lists
+
+<p align="center">
+  <img src="site-home.jpg" alt="The YugiLight website" width="49%">
+  <img src="site-apps.jpg" alt="The host app and the guest app" width="49%">
+</p>
 
 ---
 
