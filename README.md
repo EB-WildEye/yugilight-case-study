@@ -4,6 +4,13 @@
 
 > The source code is private. This page describes the system, the engineering decisions behind it and its results.
 
+<p align="center">
+  <img src="yugilight-overview.gif" alt="Overview video" width="85%">
+  <br>
+  <sub><a href="yugilight-overview.mp4">Watch in full quality</a></sub>
+</p>
+
+
 **Role:** co-built with a partner developer. My areas: the face-recognition service and its admin review UI, the guest management screen, data-retention purging, request correlation across services and signed media URLs.
 
 **Stack:** TypeScript · Next.js · NestJS · Python · FastAPI · Postgres with pgvector · GCP Cloud Run · Pub/Sub · Cloud Tasks · Cloud Scheduler · Terraform · Cloudflare · AWS Rekognition · WhatsApp Cloud API · pnpm and Turborepo monorepo
