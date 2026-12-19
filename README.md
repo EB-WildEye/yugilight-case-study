@@ -27,7 +27,6 @@ Beyond the host dashboard, which keeps the planning organized and the budget exa
 |---|---|
 | **283** | guests at the pilot event, each with a personal invite link |
 | **5** | backend services and **3** web apps in one monorepo |
-| **~₪2,000 to under $5** | monthly idle cloud cost, before and after scaling everything to zero between events |
 | **100%** | of original media verified by MD5 before the cloud copy was purged |
 | **7 days** | until face data is purged automatically |
 
@@ -105,6 +104,5 @@ flowchart LR
 - Monorepo with shared schemas between services, and per-stack engineering standards.
 - Several coding agents worked in parallel, each in its own worktree with clearly owned paths and explicit locks on shared resources.
 - Runbooks for every production operation: migrations, event day, data purge and wind-down.
-- After the pilot, idle cloud costs were measured and cut to near zero between events.
 
 <!-- screenshots: add images to assets/ and reference them here -->
