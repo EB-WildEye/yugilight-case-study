@@ -21,6 +21,12 @@ Beyond the host dashboard, which keeps the planning organized and the budget exa
 
 ---
 
+## The problem it solves
+
+Running an event means juggling separate tools: a spreadsheet for the guest list, WhatsApp messages sent one by one for invitations and RSVPs, a separate budget, and gifts collected through several apps. During the event, the photos guests take end up scattered across hundreds of phones, and the hosts never see most of them.
+
+YugiLight brings it into one place: a dashboard that keeps the planning organized and the budget exact, and a private guest app that collects every photo, blessing and gift, so the hosts get their event from their guests' point of view.
+
 ## By the numbers
 
 | | |
