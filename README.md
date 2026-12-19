@@ -1,0 +1,84 @@
+# YugiLight - a private social network for every event
+
+**YugiLight** gives each wedding or celebration its own short-lived private social network: guests upload photos and videos, browse a shared feed, find photos of themselves, sign the guestbook, find their seat and send a cash gift. Hosts get an admin dashboard for the guest list, WhatsApp invitations and RSVPs, design and moderation. After the event, all media is archived to Google Drive and the live site winds down.
+
+> The source code is private. This page describes the system, the engineering decisions behind it and its results.
+
+**Role:** co-built with a partner developer. My areas: the face-recognition service and its admin review UI, the guest management screen, data-retention purging, request correlation across services and signed media URLs.
+
+**Stack:** TypeScript · Next.js · NestJS · Python · FastAPI · Postgres with pgvector · GCP Cloud Run · Pub/Sub · Cloud Tasks · Cloud Scheduler · Terraform · Cloudflare · AWS Rekognition · WhatsApp Cloud API · pnpm and Turborepo monorepo
+
+---
+
+## Status
+
+- **Pilot event run in production** - a real wedding in August 2026, from WhatsApp invitations through the live guest feed to the post-event archive
+- **Archive verified:** every original media file copied to Drive and checked by MD5 before the cloud copy was purged
+- **Next:** a celebration layer above events, so one couple can run a series of events - engagement, henna, wedding - with overlapping guest lists
+
+---
+
+## Architecture
+
+Services are split by lifecycle and responsibility, not by load. Designed for a boutique scale of a few events a month, everything scales to zero between events.
+
+```mermaid
+flowchart LR
+    G[Guest phone] --> CF[Cloudflare<br/>per-event subdomain]
+    H[Host] --> CF
+    CF --> GA[Guest app<br/>Next.js]
+    CF --> AD[Admin dashboard<br/>Next.js]
+    GA --> CA[core-api<br/>NestJS]
+    AD --> CA
+    GA -. gift checkout .-> PS[payments-service]
+    CA --> FS[face-service<br/>FastAPI]
+    CA --> PG[(Postgres + pgvector)]
+    CA --> GCS[(Cloud Storage<br/>media)]
+    PS --> PG
+    FS --> PG
+```
+
+## Event-driven pipelines
+
+```mermaid
+flowchart LR
+    CA[core-api] -->|domain events| PSUB{{Pub/Sub}}
+    SCH[Cloud Scheduler] -->|invite waves| CT{{Cloud Tasks<br/>rate-limited}}
+    PSUB --> MS[messaging-service]
+    CT --> MS
+    PSUB --> FI[face indexing]
+    PSUB --> AJ[archival job]
+    MS <-->|send · RSVP replies| WA[WhatsApp]
+    AJ -->|verified copy, then purge| DR[Google Drive]
+```
+
+- **WhatsApp RSVP loop:** scheduled invitation and reminder waves through a rate-limited queue, with guests replying by button.
+- **Gift payments** settle directly to the hosts; the platform never holds the money.
+- **Archival:** media is copied to Drive, each file verified, and only then removed from cloud storage.
+
+## Face recognition
+
+Guests find photos of themselves without ever uploading a selfie.
+
+```mermaid
+flowchart LR
+    UP[Photo uploaded] --> IDX[Index every face<br/>in the photo]
+    IDX --> EDGE[Similarity edges<br/>between faces]
+    EDGE --> CL[Clustering<br/>no extra provider calls]
+    CL --> CAT[Catalogue of face crops]
+    CAT --> CLAIM[Guest claims<br/>a face as herself]
+    CLAIM --> MATCH[Her photos]
+```
+
+- **Consent at the moment of use:** the guest's tap on her own face is the consent moment, and the exact consent text and time are stored verbatim.
+- **Privacy by design:** face data is biometric, so processing is confined to the EU, the provider is opted out of using the content for service improvement, and face data is purged automatically 7 days after indexing.
+- Each event has its own face collection, so a guest only ever sees photos from events she was invited to.
+
+## Engineering practice
+
+- Monorepo with shared schemas between services, and per-stack engineering standards.
+- Several coding agents worked in parallel, each in its own worktree with clearly owned paths and explicit locks on shared resources.
+- Runbooks for every production operation: migrations, event day, data purge and wind-down.
+- After the pilot, idle cloud costs were measured and cut to near zero between events.
+
+<!-- screenshots: add images to assets/ and reference them here -->
