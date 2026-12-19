@@ -85,7 +85,7 @@ flowchart LR
 ```
 
 - **Consent at the moment of use:** the guest's tap on her own face is the consent moment, and the exact consent text and time are stored verbatim.
-- **Privacy by design:** face data is biometric, so processing is confined to the EU, the provider is opted out of using the content for service improvement, and face data is purged automatically 7 days after indexing.
+- **Privacy controls:** face data is biometric, so processing is confined to the EU, the provider is opted out of using the content for service improvement, and face data is purged automatically 7 days after indexing.
 - Each event has its own face collection, so a guest only ever sees photos from events she was invited to.
 
 ## Engineering practice
