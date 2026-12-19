@@ -2,6 +2,8 @@
 
 **YugiLight** gives every event, from weddings and britot to family celebrations, its own short-lived private social network, with a design of its own: guests upload photos and videos, browse a shared feed, find photos of themselves, sign the guestbook, find their seat and send a cash gift. Hosts get an admin dashboard for the guest list, WhatsApp invitations and RSVPs, design and moderation. After the event, all media is archived to Google Drive and the live site winds down.
 
+Beyond the host dashboard, which keeps the planning organized and the budget exact, YugiLight gives hosts **their event from their guests' point of view**.
+
 **Website:** [yugilight.events](https://yugilight.events)
 
 > The source code is private. This page describes the system, the engineering decisions behind it and its results.
@@ -13,15 +15,25 @@
 </p>
 
 
-**Role:** co-built with a partner developer. My areas: the face-recognition service and its admin review UI, the guest management screen, data-retention purging, request correlation across services and signed media URLs.
+**Role:** YugiLight is one of the products of the software development business I run with my partner. My areas: the face-recognition service and its admin review UI, the guest management screen, data-retention purging, request correlation across services and signed media URLs.
 
 **Stack:** TypeScript · Next.js · NestJS · Python · FastAPI · Postgres with pgvector · GCP Cloud Run · Pub/Sub · Cloud Tasks · Cloud Scheduler · Terraform · Cloudflare · AWS Rekognition · WhatsApp Cloud API · pnpm and Turborepo monorepo
 
 ---
 
+## By the numbers
+
+| | |
+|---|---|
+| **283** | guests at the pilot event, each with a personal invite link |
+| **5** | backend services and **3** web apps in one monorepo |
+| **~₪2,000 to under $5** | monthly idle cloud cost, before and after scaling everything to zero between events |
+| **100%** | of original media verified by MD5 before the cloud copy was purged |
+| **7 days** | until face data is purged automatically |
+
 ## Status
 
-- **Pilot event run in production** - from WhatsApp invitations through the live guest feed to the post-event archive
+- **Pilot event run in production for 283 guests** - from WhatsApp invitations through the live guest feed to the post-event archive
 - **Archive verified:** every original media file copied to Drive and checked by MD5 before the cloud copy was purged
 - **Next:** a celebration layer above events, so one host can run a series of related events with overlapping guest lists
 
